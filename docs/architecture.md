@@ -13,9 +13,12 @@ src/
                   levels, builds, houses, XP rules).
   domain/         Zod schemas and pure business rules (progression, episode
                   unlocks, XP ledger, reachability) with unit tests.
+  db/             Seed generator, migration runner and database integration tests.
   lib/            Small view helpers.
   proxy.ts        Returns HTTP 404 for unknown content slugs.
 docs/             Assessment, architecture and analysis documents.
+scripts/db.ts     Local database commands (reset, migrate, status, generate-seed).
+supabase/         Migrations, generated seed, local shim and dev fixtures.
 ```
 
 ## Content as versioned data
@@ -28,6 +31,10 @@ Story content and unlock rules are stored as data, not hard-coded into pages (sk
 
 - `progression.ts`: current level, the gap to the next level, episode unlocks, and maximum attainable XP. XP never bypasses academic requirements.
 - `xp-ledger.ts`: an append-only ledger. Award amounts are derived from the versioned rule set, never sent by the client. Idempotency keys prevent duplicate awards, and corrections are compensating transactions that keep history intact.
+
+## Database
+
+The same rules are enforced again inside PostgreSQL (functions plus row-level security) so that no client can bypass them. See [database.md](database.md). `src/domain` stays as the fast, dependency-free reference implementation; the SQL functions mirror it and both are tested.
 
 ## Rules for the next packages
 
