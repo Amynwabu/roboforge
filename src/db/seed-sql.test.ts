@@ -5,7 +5,8 @@ import { buildSeedSql } from "./seed-sql";
 
 describe("supabase/seed.sql", () => {
   it("is up to date with src/content (run `npm run db:seed:generate`)", () => {
-    const committed = readFileSync(path.join(process.cwd(), "supabase", "seed.sql"), "utf8");
+    // Normalise line endings so a Windows checkout with CRLF still compares equal.
+    const committed = readFileSync(path.join(process.cwd(), "supabase", "seed.sql"), "utf8").replace(/\r\n/g, "\n");
     expect(committed).toBe(buildSeedSql());
   });
 

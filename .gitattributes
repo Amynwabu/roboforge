@@ -1,0 +1,8 @@
+# Keep LF line endings on every platform (Windows clones included), so the
+# generated seed.sql check and SQL migrations behave the same everywhere.
+* text=auto eol=lf
+
+*.woff2 binary
+*.ico binary
+*.png binary
+*.jpg binary
